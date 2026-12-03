@@ -1,0 +1,50 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Realizing Every Integer Difference Between Multiset Dimension and Edge Multiset Dimension of Graphs}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open problem in Section~6.4 of Mohammad Farhan, Sandi Klav\v{z}ar, Dorota Kuziak, and Ismael G.\ Yero, \emph{Multiset resolvability parameters in graphs: A survey with new results and open problems} (\texttt{arXiv:2607.10311}, lines~1668--1670):
+\emph{``Show that for any integer $k$, there is graph $G$ for which $\mathrm{dim}_m(G) - \mathrm{edim}_m(G) = k$.''}
+For $k = 0$, the path $P_3$ has $\mathrm{dim}_m(P_3) = \mathrm{edim}_m(P_3) = 1$. For $k = m \ge 1$, the twin-leaf gadget chain $G^+_m := \mathrm{ChainGraph}(H_{\mathrm{pos}}, 2, m-1)$ using the $10$-vertex gadget $H_{\mathrm{pos}}$ satisfies $\mathrm{dim}_m(G^+_m) = 3m+1$ and $\mathrm{edim}_m(G^+_m) = 2m+1$, giving difference $+m$. For $k = -m \le -1$, the chain $G^-_m := \mathrm{ChainGraph}(H_{\mathrm{neg}}, 5, m-1)$ using the $9$-vertex gadget $H_{\mathrm{neg}}$ satisfies $\mathrm{dim}_m(G^-_m) = 2m+1$ and $\mathrm{edim}_m(G^-_m) = 3m+1$, giving difference $-m$. Every step—exact chain distances, universal twin-leaf and rooted-collision lower bounds, upper resolving-set proofs across all four object classes, and case $k = 0$—is formalized unconditionally in 5,073 lines of standalone Lean~4 (\texttt{v4.36.0}, zero external imports, zero custom axioms).
+\end{abstract}
+
+\section{Definitions and Construction}
+For a finite connected simple graph $G = (V, E)$, shortest-path vertex distance $d_G(x, y)$, and vertex-edge distance $d_G(x, \{u,v\}) = \min\{d_G(x, u), d_G(x, v)\}$, a nonempty subset $S \subseteq V$ is a \emph{multiset resolving set} (respectively, \emph{edge multiset resolving set}) if the multisets $\{\! d_G(x, s) : s \in S \!\}$ distinguish all vertices $x \in V$ (respectively, all edges $e \in E$). Their minimum cardinalities are $\mathrm{dim}_m(G)$ and $\mathrm{edim}_m(G)$.
+
+\begin{theorem}[Main Theorem]
+For every integer $k \in \mathbb{Z}$, there exists a finite connected simple graph $G_k$ with finite $\mathrm{dim}_m(G_k)$ and $\mathrm{edim}_m(G_k)$ such that
+\[
+\mathrm{dim}_m(G_k) - \mathrm{edim}_m(G_k) = k.
+\]
+\end{theorem}
+
+\subsection*{Case $k = 0$}
+For $P_3 = (\{0, 1, 2\}, \{\{0,1\}, \{1,2\}\})$, every resolving set is nonempty and $\{0\}$ distinguishes all three vertices ($\{\!0\!\}, \{\!1\!\}, \{\!2\!\}$) and both edges ($\{\!0\!\}, \{\!1\!\}$). Hence $\mathrm{dim}_m(P_3) = \mathrm{edim}_m(P_3) = 1$.
+
+\subsection*{Gadget-Chain Construction for $k \neq 0$}
+Given a connected finite gadget $(H, r)$ with root $r \in V(H)$ and integer $m = m_1 + 1 \ge 1$, form $\mathrm{ChainGraph}(H, r, m_1)$ by taking a spine path $p_0 - p_1 - \cdots - p_{20m_1+10}$, attaching twin leaves $z_1, z_2$ to $p_0$, and identifying the root $r$ of $m$ disjoint copies $H_0, \dots, H_{m-1}$ of $H$ with the bridge vertices $p_{10+20i}$ ($0 \le i < m$). Since all inter-copy walks cross the bridge vertices, distances split additively across bridge coordinates:
+\begin{itemize}
+\item Twin leaves: any vertex or edge multiset resolving set $S$ satisfies $|S \cap \{z_1, z_2\}| \ge 1$.
+\item Rooted collisions: any $s \in S \setminus (H_i \setminus \{r_i\})$ satisfies $d(x, s) = d_H(x, r) + d(p_{10+20i}, s)$ for all $x \in H_i$ (and analogously for edges). Thus $S_i := S \cap (H_i \setminus \{r_i\})$ must distinguish all root-equidistant vertex pairs (costing $\ge c_v(H, r)$) or edge pairs (costing $\ge c_e(H, r)$), yielding the universal lower bound $|S| \ge 1 + m \cdot c(H, r)$.
+\end{itemize}
+
+\subsection*{Positive Family $k = m \ge 1$}
+Take $H_{\mathrm{pos}}$ on $\{0,\dots,9\}$ with root $r=2$ and edges $(0,2), (0,3), (2,1), (1,3), (2,4), (4,7), (5,4), (3,6), (6,5), (7,8), (7,9)$. Exhaustive verification gives $c_v(H_{\mathrm{pos}}, 2) = 3$ and $c_e(H_{\mathrm{pos}}, 2) = 2$. Placing $S_v^+ = \{z_1\} \cup \bigcup_{i=0}^{m-1} (i, \{0,3,8\})$ and $S_e^+ = \{z_1\} \cup \bigcup_{i=0}^{m-1} (i, \{0,8\})$ resolves all four object classes via the gap-$20$ multiplicity invariant in $[0, 10]$ and the boundary residue class mod $20$ relative to $z_1$, establishing $\mathrm{dim}_m(G^+_m) = 3m+1$ and $\mathrm{edim}_m(G^+_m) = 2m+1$.
+
+\subsection*{Negative Family $k = -m \le -1$}
+Take $H_{\mathrm{neg}}$ on $\{0,\dots,8\}$ with root $r=5$ and edges $(0,2), (0,3), (2,1), (1,3), (2,4), (4,7), (3,5), (5,4), (3,6), (6,5), (7,8)$. Exhaustive verification gives $c_v(H_{\mathrm{neg}}, 5) = 2$ and $c_e(H_{\mathrm{neg}}, 5) = 3$, and placing $S_v^- = \{z_1\} \cup \bigcup_{i=0}^{m-1} (i, \{4,0\})$ and $S_e^- = \{z_1\} \cup \bigcup_{i=0}^{m-1} (i, \{0,2,7\})$ establishes $\mathrm{dim}_m(G^-_m) = 2m+1$ and $\mathrm{edim}_m(G^-_m) = 3m+1$.
+
+\section{Lean~4 Formalization}
+\texttt{MultisetDiff.lean} (5,073 lines, toolchain \texttt{leanprover/lean4:v4.36.0}, zero external imports, zero custom axioms) proves \texttt{MultisetDiff.main\_mdim\_sub\_medim}, exiting with code~$0$ and depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{document}

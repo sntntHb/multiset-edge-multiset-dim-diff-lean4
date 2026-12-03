@@ -1,0 +1,26 @@
+{
+  "title": "Realizing Every Integer Difference Between Multiset Dimension and Edge Multiset Dimension of Graphs (arXiv:2607.10311 Section 6.4 in Lean 4)",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, 5,073 lines, zero external imports) formalization and exact Python verification suite resolving the Section 6.4 open problem from Farhan, Klavzar, Kuziak, and Yero, Multiset resolvability parameters in graphs: A survey with new results and open problems (arXiv:2607.10311, lines 1668-1670). Constructs explicit finite connected graphs G_k realizing dim_m(G_k) - edim_m(G_k) = k for every integer k in Z using P_3 (k=0) and twin-leaf gadget chains ChainGraph(H_pos, 2, m-1) (k=+m >= 1, dims 3m+1 and 2m+1) and ChainGraph(H_neg, 5, m-1) (k=-m <= -1, dims 2m+1 and 3m+1).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "graph theory",
+    "multiset dimension",
+    "edge multiset dimension",
+    "metric dimension",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2607.10311",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+title: "Realizing Every Integer Difference Between Multiset Dimension and Edge Multiset Dimension in Lean 4"
+authors:
+  - alias: sntntHb
+repository-code: "https://github.com/sntntHb/multiset-edge-multiset-dim-diff-lean4"
+license: MIT
+date-released: 2026-12-04
+keywords:
+  - graph-theory
+  - multiset-dimension
+  - edge-multiset-dimension
+  - lean4
+references:
+  - type: article
+    title: "Multiset resolvability parameters in graphs: A survey with new results and open problems"
+    authors:
+      - family-names: Farhan
+        given-names: Mohammad
+      - family-names: Klavzar
+        given-names: Sandi
+      - family-names: Kuziak
+        given-names: Dorota
+      - family-names: Yero
+        given-names: Ismael G.
+    year: 2026
+    identifiers:
+      - type: arxiv
+        value: "2607.10311"
