@@ -1,5 +1,6 @@
 # Realizing Every Integer as $\mathrm{mdim}(G) - \mathrm{medim}(G)$ (`FORM-20436`)
 
+[![Verify Lean 4](https://github.com/sntntHb/multiset-edge-multiset-dim-diff-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/multiset-edge-multiset-dim-diff-lean4/actions/workflows/verify.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
